@@ -1,0 +1,12 @@
+[Unit]
+Description=SNRA Zone Node — Nightly Sync to Ministry Central
+After=network.target snra-zone.service
+
+[Service]
+Type=oneshot
+User=www-data
+WorkingDirectory=/opt/snra/zone
+EnvironmentFile=/opt/snra/zone/.env
+ExecStart=/opt/snra/zone/venv/bin/python sync/sync_agent.py
+StandardOutput=append:/opt/snra/zone/logs/sync.log
+StandardError=append:/opt/snra/zone/logs/sync.log

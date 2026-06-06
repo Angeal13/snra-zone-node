@@ -1,0 +1,24 @@
+[Unit]
+Description=SNRA Zone Node API
+Documentation=https://github.com/your-org/snra-zone-node
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/snra/zone
+EnvironmentFile=/opt/snra/zone/.env
+ExecStart=/opt/snra/zone/venv/bin/python run.py
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+StartLimitBurst=3
+StartLimitIntervalSec=60
+NoNewPrivileges=yes
+PrivateTmp=yes
+StandardOutput=append:/opt/snra/zone/logs/zone.log
+StandardError=append:/opt/snra/zone/logs/zone.log
+
+[Install]
+WantedBy=multi-user.target
